@@ -78,7 +78,7 @@ jobs:
   simulator:
     needs: gate
     if: needs.gate.outputs.run == 'true'
-    runs-on: macos-26
+    runs-on: macarm-macos-26-parity
     # Room for the two picture steps' own limits (45 + 30 min) after setup and build (~15 min, up
     # to ~40 with every retry): they may end their step, never the job (a slow runner needs ~15 min
     # per watch size for the shots).
@@ -402,7 +402,7 @@ jobs:
   ui-tests:
     needs: gate
     if: needs.gate.outputs.run == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.watch_only)
-    runs-on: macos-26
+    runs-on: macarm-macos-26-parity
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -479,7 +479,7 @@ jobs:
   device-archive:
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name != 'pull_request'
-    runs-on: macos-26
+    runs-on: macarm-macos-26-parity
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
